@@ -1,1 +1,733 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b12">
+
+<title>OSIS NEJAY 1 — Our Memories</title>
+
+<style>
+:root {
+  --gold: #d9bd83;
+  --blue: #8bbbd5;
+  --dark: #080b12;
+  --muted: #a9b0bd;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--dark);
+  color: white;
+  font-family: Georgia, 'Times New Roman', serif;
+  overflow-x: hidden;
+}
+
+body.loading {
+  overflow: hidden;
+}
+
+/* OPENING SCREEN */
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at center,
+    #263342 0%, #101722 40%, #05070c 100%);
+  transition: opacity 1.2s ease, visibility 1.2s;
+}
+
+.intro.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.intro-line {
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  box-shadow: 0 0 15px var(--gold);
+  animation: line 1.5s ease forwards;
+}
+
+.intro small {
+  color: var(--gold);
+  letter-spacing: 7px;
+  font-size: 10px;
+  margin: 25px 0;
+  opacity: 0;
+  animation: fade 1s 0.7s forwards;
+}
+
+.intro h1 {
+  font-size: clamp(35px, 9vw, 75px);
+  letter-spacing: 5px;
+  font-weight: normal;
+  opacity: 0;
+  transform: translateY(25px);
+  animation: titleIn 1.5s 1s forwards;
+  text-shadow: 0 0 35px #d9bd8344;
+}
+
+.intro p {
+  margin-top: 22px;
+  color: #c6cbd2;
+  letter-spacing: 4px;
+  font-size: 10px;
+  opacity: 0;
+  animation: fade 1s 2s forwards;
+}
+
+.intro .enter {
+  margin-top: 45px;
+  border: 1px solid #d9bd83;
+  padding: 12px 30px;
+  background: transparent;
+  color: var(--gold);
+  letter-spacing: 3px;
+  font-size: 10px;
+  cursor: pointer;
+  opacity: 0;
+  animation: fade 1s 2.6s forwards;
+}
+
+@keyframes line {
+  to { width: 180px; }
+}
+
+@keyframes fade {
+  to { opacity: 1; }
+}
+
+@keyframes titleIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* BACKGROUND */
+
+.background {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 20% 20%,
+    #24405622, transparent 40%),
+    radial-gradient(circle at 80% 70%,
+    #b99a6020, transparent 35%);
+}
+
+#particles {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* NAVIGATION */
+
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 50;
+  background: linear-gradient(#080b12dd, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.logo {
+  color: var(--gold);
+  letter-spacing: 3px;
+  font-size: 13px;
+}
+
+nav a {
+  color: #d7dce3;
+  text-decoration: none;
+  margin-left: 25px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+/* HERO */
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 100px 20px;
+  position: relative;
+}
+
+.hero-label {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 6px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(43px, 11vw, 100px);
+  font-weight: normal;
+  letter-spacing: 5px;
+  line-height: 1.15;
+  background: linear-gradient(
+    120deg, #fff, #d9bd83, #a9c9df, #fff
+  );
+  background-size: 250%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 7s linear infinite;
+}
+
+@keyframes shine {
+  to { background-position: 250%; }
+}
+
+.hero p {
+  color: #c0c6cf;
+  letter-spacing: 3px;
+  font-size: 12px;
+  margin-top: 25px;
+  line-height: 2;
+}
+
+.explore {
+  display: inline-block;
+  margin-top: 45px;
+  border: 1px solid var(--gold);
+  padding: 16px 30px;
+  color: var(--gold);
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 3px;
+  transition: 0.4s;
+}
+
+.explore:hover {
+  background: var(--gold);
+  color: #080b12;
+  box-shadow: 0 0 30px #d9bd8366;
+}
+
+.scroll {
+  position: absolute;
+  bottom: 30px;
+  color: #8d96a2;
+  font-size: 9px;
+  letter-spacing: 4px;
+  animation: float 2s infinite;
+}
+
+@keyframes float {
+  50% { transform: translateY(8px); }
+}
+
+/* SECTIONS */
+
+section {
+  padding: 110px 8%;
+  max-width: 1300px;
+  margin: auto;
+}
+
+.section-label {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 5px;
+  margin-bottom: 20px;
+}
+
+section h2 {
+  font-size: clamp(28px, 6vw, 48px);
+  font-weight: normal;
+  margin-bottom: 25px;
+}
+
+.about-text {
+  max-width: 700px;
+  color: var(--muted);
+  line-height: 2;
+  font-size: 15px;
+}
+
+.line-divider {
+  width: 80px;
+  height: 1px;
+  background: var(--gold);
+  margin: 30px 0;
+}
+
+/* GALLERY */
+
+.gallery-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 35px;
+}
+
+.gallery-count {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.photo {
+  position: relative;
+  overflow: hidden;
+  background: #141b25;
+  aspect-ratio: 4 / 3;
+  cursor: pointer;
+  border: 1px solid #ffffff18;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.8s;
+}
+
+.photo:hover img {
+  transform: scale(1.08);
+}
+
+.photo::after {
+  content: "VIEW MEMORY";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  background: #080b1266;
+  font-size: 10px;
+  letter-spacing: 4px;
+  opacity: 0;
+  transition: 0.4s;
+}
+
+.photo:hover::after {
+  opacity: 1;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  text-align: center;
+  padding: 45px 15px;
+  border: 1px dashed #ffffff33;
+  line-height: 2;
+}
+
+/* QUOTE */
+
+.quote {
+  text-align: center;
+  padding: 100px 20px;
+  background:
+    linear-gradient(90deg, transparent, #17233388, transparent);
+}
+
+.quote p {
+  color: var(--gold);
+  font-size: clamp(22px, 5vw, 38px);
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.quote small {
+  display: block;
+  margin-top: 25px;
+  color: var(--muted);
+  letter-spacing: 3px;
+  font-size: 10px;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 45px 20px;
+  border-top: 1px solid #ffffff18;
+  color: #87919d;
+  font-size: 11px;
+  letter-spacing: 2px;
+  line-height: 2.5;
+}
+
+/* SCROLL ANIMATION */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 1s, transform 1s;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* IMAGE VIEWER */
+
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #000e;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.viewer.active {
+  display: flex;
+}
+
+.viewer img {
+  max-width: 95%;
+  max-height: 85vh;
+  object-fit: contain;
+}
+
+.close {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  color: white;
+  font-size: 35px;
+  cursor: pointer;
+}
+
+/* MOBILE */
+
+@media(max-width:700px) {
+  nav {
+    padding: 18px 5%;
+  }
+
+  nav a {
+    margin-left: 12px;
+    font-size: 9px;
+  }
+
+  .logo {
+    font-size: 10px;
+  }
+
+  section {
+    padding: 80px 6%;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .photo {
+    aspect-ratio: 1 / 1;
+  }
+
+  .hero h1 {
+    letter-spacing: 2px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body class="loading">
+
+<div class="background"></div>
+<canvas id="particles"></canvas>
+
+<!-- OPENING -->
+<div class="intro" id="intro">
+  <div class="intro-line"></div>
+  <small>A DOCUMENTARY OF MEMORIES</small>
+  <h1>OSIS NEJAY 1</h1>
+  <p>ONE JOURNEY · COUNTLESS MEMORIES</p>
+  <button class="enter" id="enter">ENTER EXPERIENCE</button>
+</div>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="logo">NEJAY 1.</div>
+  <div>
+    <a href="#home">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#gallery">GALLERY</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="home">
+  <div class="hero-label">THE STORY OF US</div>
+  <h1>OSIS NEJAY 1</h1>
+  <p>
+    Our Memories, Our Stories,<br>
+    Our Journey Together.
+  </p>
+  <a href="#gallery" class="explore">
+    EXPLORE OUR MEMORIES
+  </a>
+  <div class="scroll">SCROLL TO DISCOVER ↓</div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="reveal">
+  <div class="section-label">01 — OUR STORY</div>
+  <h2>More Than An Organization.</h2>
+  <div class="line-divider"></div>
+  <p class="about-text">
+    OSIS NEJAY 1 bukan hanya tentang sebuah organisasi.
+    Ini adalah perjalanan tentang kebersamaan, pengalaman,
+    perjuangan, dan cerita yang kita bangun bersama.
+    Setiap momen memiliki arti, setiap langkah menjadi
+    bagian dari kenangan yang tidak terlupakan.
+  </p>
+</section>
+
+<!-- QUOTE -->
+<div class="quote reveal">
+  <p>"Some moments become memories.<br>
+  Some memories become forever."</p>
+  <small>OSIS NEJAY 1</small>
+</div>
+
+<!-- GALLERY -->
+<section id="gallery" class="reveal">
+  <div class="section-label">02 — OUR MEMORIES</div>
+
+  <div class="gallery-header">
+    <h2>Captured Moments.</h2>
+    <div class="gallery-count" id="photoCount">
+      00 MEMORIES
+    </div>
+  </div>
+
+  <div class="gallery" id="galleryGrid">
+    <div class="empty">
+      Foto kenangan akan segera hadir.<br>
+      Dokumentasi perjalanan OSIS NEJAY 1.
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>OSIS NEJAY 1</div>
+  <div>OUR MEMORIES WILL LIVE FOREVER.</div>
+  <div>© 2026 — ALL MEMORIES RESERVED</div>
+</footer>
+
+<!-- IMAGE VIEWER -->
+<div class="viewer" id="viewer">
+  <span class="close" id="closeViewer">&times;</span>
+  <img id="viewerImage" src="" alt="Kenangan OSIS NEJAY 1">
+</div>
+
+<script>
+// OPENING ANIMATION
+const intro = document.getElementById("intro");
+const enter = document.getElementById("enter");
+
+function startWebsite() {
+  intro.classList.add("hide");
+  document.body.classList.remove("loading");
+}
+
+enter.addEventListener("click", startWebsite);
+
+// Auto enter after 7 seconds
+setTimeout(startWebsite, 7000);
+
+// GALLERY
+// Tambahkan nama file foto di antara tanda kutip.
+// Contoh: "foto1.jpg"
+
+const photos = [
+  // "foto1.jpg",
+  // "foto2.jpg",
+  // "foto3.jpg",
+];
+
+const gallery = document.getElementById("galleryGrid");
+const photoCount = document.getElementById("photoCount");
+
+function loadGallery() {
+  gallery.innerHTML = "";
+
+  photoCount.textContent =
+    String(photos.length).padStart(2, "0") + " MEMORIES";
+
+  if (photos.length === 0) {
+    gallery.innerHTML = `
+      <div class="empty">
+        Foto kenangan akan segera hadir.<br>
+        Dokumentasi perjalanan OSIS NEJAY 1.
+      </div>`;
+    return;
+  }
+
+  photos.forEach((filename, index) => {
+    const card = document.createElement("div");
+    card.className = "photo";
+
+    const img = document.createElement("img");
+    img.src = "photos/" + filename;
+    img.alt = "Kenangan OSIS NEJAY 1 " + (index + 1);
+    img.loading = "lazy";
+
+    img.onerror = function() {
+      card.style.display = "none";
+    };
+
+    img.onclick = function() {
+      document.getElementById("viewerImage").src = img.src;
+      document.getElementById("viewer").classList.add("active");
+    };
+
+    card.appendChild(img);
+    gallery.appendChild(card);
+  });
+}
+
+loadGallery();
+
+// CLOSE IMAGE VIEWER
+document.getElementById("closeViewer").onclick = function() {
+  document.getElementById("viewer").classList.remove("active");
+};
+
+document.getElementById("viewer").onclick = function(e) {
+  if (e.target.id === "viewer") {
+    this.classList.remove("active");
+  }
+};
+
+// SCROLL REVEAL
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(el => {
+  observer.observe(el);
+});
+
+// CINEMATIC PARTICLES
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+function createParticles() {
+  particles = [];
+
+  const amount = Math.min(
+    65,
+    Math.floor(window.innerWidth / 7)
+  );
+
+  for (let i = 0; i < amount; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      size: Math.random() * 2 + 0.5,
+      speed: Math.random() * 0.35 + 0.1,
+      opacity: Math.random() * 0.6 + 0.15
+    });
+  }
+}
+
+function animateParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  particles.forEach(p => {
+    p.y -= p.speed;
+
+    if (p.y < 0) {
+      p.y = canvas.height;
+      p.x = Math.random() * canvas.width;
+    }
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(217,189,131,${p.opacity})`;
+    ctx.fill();
+  });
+
+  requestAnimationFrame(animateParticles);
+}
+
+resizeCanvas();
+createParticles();
+animateParticles();
+
+window.addEventListener("resize", () => {
+  resizeCanvas();
+  createParticles();
+});
+</script>
+
+</body>
+</html>
+
