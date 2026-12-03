@@ -2,32 +2,16 @@
 const OWNER = "marceliustrias-hub";
 const REPO = "osis-nejay-1";
 
-const gallery = document.getElementById("gallery");
+const gallery = document.getElementById("galleryGrid");
+const photoCount = document.getElementById("photoCount");
 
-gallery.innerHTML = "Memuat kenangan OSIS NEJAY 1...";
-
-const style = document.createElement("style");
-style.textContent = `
-  #gallery {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    padding: 15px;
-  }
-
-  #gallery img {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    border-radius: 12px;
-    background: #222;
-  }
-`;
-document.head.appendChild(style);
+gallery.innerHTML = '<div class="empty">Memuat foto kenangan...</div>';
 
 fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/`)
   .then(response => {
-    if (!response.ok) throw new Error("Gagal mengambil daftar foto");
+    if (!response.ok) {
+      throw new Error("GitHub gagal mengambil daftar foto.");
+    }
     return response.json();
   })
   .then(files => {
@@ -37,20 +21,34 @@ fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/`)
     );
 
     gallery.innerHTML = "";
+    photoCount.textContent =
+      String(photos.length).padStart(2, "0") + " MEMORIES";
 
     if (photos.length === 0) {
-      gallery.textContent = "Belum ada foto ditemukan.";
+      gallery.innerHTML =
+        '<div class="empty">Foto belum ditemukan.</div>';
       return;
     }
 
-    photos.forEach(photo => {
+    photos.forEach((photo, index) => {
+      const card = document.createElement("div");
+      card.className = "photo";
+
       const img = document.createElement("img");
       img.src = photo.download_url;
-      img.alt = "Kenangan OSIS NEJAY 1";
+      img.alt = "Kenangan OSIS NEJAY 1 " + (index + 1);
       img.loading = "lazy";
-      gallery.appendChild(img);
+
+      img.onclick = () => {
+        document.getElementById("viewerImage").src = img.src;
+        document.getElementById("viewer").classList.add("active");
+      };
+
+      card.appendChild(img);
+      gallery.appendChild(card);
     });
   })
   .catch(error => {
-    gallery.textContent = "Gagal memuat foto: " + error.message;
+    gallery.innerHTML =
+      '<div class="empty">' + error.message + '</div>';
   });
